@@ -1,0 +1,94 @@
+// Structures the port reads, by the evidence in docs/notes/. Only measured fields; sizes are not known.
+
+// Any UObject.
+struct UObject;
+UObject.vtable = 0x0;
+UObject.Outer = 0x28;
+UObject.Name = 0x2C;
+UObject.Class = 0x34;
+UObject.Archetype = 0x38;
+
+struct GameEngine;
+GameEngine.GamePlayers = 0x29C; // size:0xC
+
+struct LocalPlayer;
+LocalPlayer.Actor = 0x40;
+
+struct Level;
+Level.Actors = 0x3C; // size:0xC
+
+struct Actor;
+Actor.WorldInfo = 0x8C;
+Actor.Location = 0xCC; // size:0xC
+Actor.Rotation = 0xD8; // size:0xC
+
+struct Controller;
+Controller.Pawn = 0x1A0;
+Controller.NextController = 0x1AC;
+Controller.CameraActor = 0x294;
+
+struct Pawn;
+Pawn.Controller = 0x1AC;
+Pawn.NextPawn = 0x1B0;
+Pawn.Health = 0x288; // size:0x4 signed
+Pawn.InvManager = 0x358;
+Pawn.Weapon = 0x35C;
+Pawn.Team = 0x3B4; // size:0x1
+Pawn.HealthMax = 0x48C;
+
+struct Weapon;
+Weapon.RoundsFired = 0x490;
+
+struct WorldInfo;
+WorldInfo.TimeSeconds = 0x288;
+WorldInfo.RealTimeSeconds = 0x28C;
+WorldInfo.NavigationPointList = 0x320;
+WorldInfo.ControllerList = 0x324;
+WorldInfo.PawnList = 0x328;
+
+struct NavigationPoint;
+NavigationPoint.PathList = 0x1DC; // size:0xC
+NavigationPoint.NextNavigationPoint = 0x208;
+
+struct ReachSpec;
+ReachSpec.Distance = 0x40;
+ReachSpec.Start = 0x44;
+ReachSpec.End = 0x48;
+
+struct NameEntry;
+NameEntry.Index = 0x0;
+NameEntry.Text = 0x10;
+
+struct D3DResource;
+D3DResource.Flags = 0x0;
+D3DResource.ReferenceCount = 0x4;
+D3DResource.Parent = 0x18;
+
+struct D3DDevice;
+D3DDevice.DirtyMask = 0x10; // size:0x8
+D3DDevice.DirtyMask2 = 0x18; // size:0x8
+D3DDevice.RegisterShadow = 0x400;
+D3DDevice.SurfaceInfo = 0x2800;
+D3DDevice.ColorInfo = 0x2804;
+D3DDevice.OwnerThreadId = 0x2A08;
+D3DDevice.ProgressPointer = 0x2A10;
+D3DDevice.RetirementFence = 0x2A1C;
+D3DDevice.RetirementMask = 0x2A20;
+D3DDevice.WaitFlags = 0x2A39; // size:0x1
+D3DDevice.VertexMode = 0x2A3A; // size:0x1
+D3DDevice.RefreshDeadline = 0x2A70;
+D3DDevice.WorkerEvents = 0x2BDC;
+D3DDevice.ColorWriteGamma = 0x2DEC;
+D3DDevice.ColorTarget = 0x2F88;
+D3DDevice.StreamSources = 0x2F9C; // size:0x40
+D3DDevice.StreamStrides = 0x2FE0;
+D3DDevice.PixelShader = 0x3080;
+D3DDevice.VertexShader = 0x3084;
+
+struct GpuWaitState;
+GpuWaitState.Device = 0x0;
+GpuWaitState.Operation = 0x4;
+GpuWaitState.LastProgress = 0x8;
+GpuWaitState.LastProgressTick = 0xC;
+GpuWaitState.StartTick = 0x10;
+GpuWaitState.StartTimeBase = 0x14;

@@ -1,0 +1,12 @@
+# The player's own game file, the split of it, and everything else made from it. Never committed.
+/orig/
+/build/
+/asm/
+*.xex
+*.iso
+*.pe
+*.obj
+# Local tooling.
+__pycache__/
+*.pyc
+/scratch/

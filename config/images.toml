@@ -1,0 +1,31 @@
+# The image this decomp covers: default.xex of the retail disc (USA, Europe), title 4D5307D5, pinned by SHA-256.
+# Sections are the executable's as the loader maps them, at image base + VirtualAddress (docs/notes/image.md).
+# The seven sections the linker all called ".embsec_" carry the numbers jeff gives them.
+
+[[image]]
+file = "default.xex"
+size = 4767744
+sha256 = "df1041da72d2b947e3bb2f701a19fde9e84488dc848fea2decd6d43434efe2d1"
+image_base = 0x82000000
+entry = 0x82612BF0
+symbols = "config/symbols/gears1.txt"
+layouts = "config/layouts/gears1.txt"
+sections = [
+  { name = ".rdata", start = 0x82000600, size = 0x136B34, execute = false },
+  { name = ".pdata", start = 0x82137200, size = 0x314B8, execute = false },
+  { name = "BINKBSS", start = 0x82168800, size = 0x28F8, execute = false },
+  { name = ".text", start = 0x82170000, size = 0x956FE4, execute = true },
+  { name = ".embsec0", start = 0x82AC7000, size = 0x99AC, execute = true },
+  { name = ".embsec1", start = 0x82AD0A00, size = 0xA4B8, execute = true },
+  { name = ".embsec2", start = 0x82ADB000, size = 0x1D0C, execute = true },
+  { name = ".embsec3", start = 0x82ADCE00, size = 0x5C80, execute = true },
+  { name = ".embsec4", start = 0x82AE2C00, size = 0x1350, execute = true },
+  { name = ".embsec5", start = 0x82AE4000, size = 0xCC8, execute = true },
+  { name = ".embsec6", start = 0x82AE4E00, size = 0x21B8, execute = true },
+  { name = "BINK", start = 0x82AE7000, size = 0x10934, execute = true },
+  { name = ".data", start = 0x82B00000, size = 0x11B90C, execute = false },
+  { name = "BINKDATA", start = 0x82C1BA00, size = 0x3D08, execute = false },
+  { name = ".idata", start = 0x82C20000, size = 0x426, execute = false },
+  { name = ".XBLD", start = 0x82C30000, size = 0xD0, execute = false },
+  { name = ".reloc", start = 0x82C30200, size = 0xB4568, execute = false },
+]
