@@ -4,12 +4,12 @@ Unreal Engine 3 objects as the retail image holds them, read in the running titl
 memory channel. Offsets are in `config/layouts/gears1.txt`. The cooked packages (`WarGame/CookedXenon/*.xxx`) carry
 package file version 374, licensee version 0.
 
-- `GEngine` `0x82BED138` points to the game engine. Its `GamePlayers` array holds the local players; a player's `Actor`
+- `g_Engine` `0x82BED138` points to the game engine. Its `GamePlayers` array holds the local players; a player's `Actor`
   is its player controller.
-- `GNames` `0x82C0C8CC` is the name table, an array of pointers to name entries (33,754 in `sp_prison_p`); an entry
+- `g_NameTable` `0x82C0C8CC` is the name table, an array of pointers to name entries (33,754 in `sp_prison_p`); an entry
   holds its index and its text in big-endian UTF-16. An object's own name is the pair (index, number) at `+0x2C`.
   `FName_FName` `0x82364678` makes a name from text.
-- `GObjObjects` `0x82BFC5A4` is an array of 100,644 pointers there, used from 66 functions: probably the object table.
+- `g_ObjectTable` `0x82BFC5A4` is an array of 100,644 pointers there, used from 66 functions: probably the object table.
 - A level's `Actors` held 412 actors, among them a `WarDroppedPickup` where each drone died. Walking onto one and
   pressing X refills ammunition.
 
@@ -45,7 +45,7 @@ package file version 374, licensee version 0.
 
 ## Changing the map
 
-`PrepareMapChange` `0x82426D98`, `IsReadyForMapChange` `0x824272C0` and `ProcessAsyncLoading` `0x8242AFF8`, with
+`PrepareMapChange` `0x82426D98`, `IsMapChangeReady` `0x824272C0` and `RunAsyncLoading` `0x8242AFF8`, with
 `FName_FName` for the names, are called in that order at `0x821B4F0C..0x821B4F48` by the function at `0x821B4620`. The
 step that commits the change is not identified.
 
