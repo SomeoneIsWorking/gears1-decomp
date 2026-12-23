@@ -1,13 +1,14 @@
 ---
 id: 1
 title: Five names were not in the game's files
-status: solved
+status: resolved
 symptom: five engine names in the symbol map could only have come from outside the game, with no evidence noted beside them
 created: 2026-12-23
 updated: 2026-12-23
 ---
 
-Epic's Unreal Engine 3 source is off limits (the user, 2026-12-23). Every engine name in `config/` was looked up in the strings of
+The user's rule is that Epic's Unreal Engine 3 code never reaches a public repository; a name alone is not Epic's code, so these
+renames were not required. They stay. Every engine name in `config/` was looked up in the strings of
 `default.xex` and in the name tables of the disc's `Core`, `Engine`, `GameFramework` and `WarfareGame` packages. The source was not
 opened to compare.
 
